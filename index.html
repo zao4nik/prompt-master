@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt-Master: Для Маркетологов</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #6366f1;
+            --accent-hover: #4f46e5;
+            --border-color: #334155;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #6366f1, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--surface-color);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 1.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Form Elements */
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        select, textarea, input[type="text"] {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        select:focus, textarea:focus, input[type="text"]:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+            font-family: inherit;
+        }
+
+        /* Custom Radio & Checkbox */
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .custom-control {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .custom-control:hover {
+            border-color: var(--text-secondary);
+        }
+
+        .custom-control.active {
+            border-color: var(--accent-color);
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+
+        .custom-control input {
+            margin-right: 0.75rem;
+            accent-color: var(--accent-color);
+            width: 1.2em;
+            height: 1.2em;
+        }
+
+        .control-label {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        /* Right Column (Sticky) */
+        .sticky-col {
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+        }
+
+        .output-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .output-textarea {
+            flex-grow: 1;
+            min-height: 400px;
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-icon {
+            margin-right: 0.5rem;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Prompt-Master</h1>
+        <p class="subtitle">Генератор промптов для маркетологов</p>
+    </header>
+
+    <div class="grid">
+        <!-- Left Column: Controls -->
+        <div class="controls">
+            
+            <!-- A. Role -->
+            <div class="card">
+                <div class="card-title">🎭 Роль</div>
+                <select id="role">
+                    <option value="" disabled selected>Выбери роль...</option>
+                    <option value="Действуй как опытный SEO-специалист и копирайтер.">Крутой SEO-специалист</option>
+                    <option value="Действуй как креативный SMM-менеджер, который знает тренды.">Дерзкий SMM-щик</option>
+                    <option value="Действуй как эксперт по direct-response маркетингу.">Прямой маркетолог</option>
+                </select>
+            </div>
+
+            <!-- B. Task Type -->
+            <div class="card">
+                <div class="card-title">📝 Тип задачи</div>
+                <div class="option-group" id="task-group">
+                    <label class="custom-control">
+                        <input type="radio" name="task" value="Напиши вовлекающий пост для Telegram-канала.">
+                        <span class="control-label">Пост для Telegram</span>
+                    </label>
+                    <label class="custom-control">
+                        <input type="radio" name="task" value="Напиши продающее письмо для email-рассылки.">
+                        <span class="control-label">Email-рассылка</span>
+                    </label>
+                    <label class="custom-control">
+                        <input type="radio" name="task" value="Напиши динамичный сценарий для вертикального видео.">
+                        <span class="control-label">Сценарий Reels/Shorts</span>
+                    </label>
+                    <label class="custom-control">
+                        <input type="radio" name="task" value="Напиши структурированную SEO-статью.">
+                        <span class="control-label">SEO Статья</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- C. Target Audience -->
+            <div class="card">
+                <div class="card-title">🎯 Целевая аудитория</div>
+                <div class="option-group" id="audience-group">
+                    <label class="custom-control">
+                        <input type="checkbox" name="audience" value="Адаптируй текст для зумеров, используй современный сленг.">
+                        <span class="control-label">Зумеры (16-25 лет)</span>
+                    </label>
+                    <label class="custom-control">
+                        <input type="checkbox" name="audience" value="Пиши для занятых предпринимателей. Только суть, цифры и факты.">
+                        <span class="control-label">Предприниматели / B2B</span>
+                    </label>
+                    <label class="custom-control">
+                        <input type="checkbox" name="audience" value="Сделай текст эмпатичным, поддерживающим и понятным для мам.">
+                        <span class="control-label">Мамочки в декрете</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- D. Tone -->
+            <div class="card">
+                <div class="card-title">🎨 Тон голоса</div>
+                <select id="tone">
+                    <option value="Профессиональный и строгий">Профессиональный и строгий</option>
+                    <option value="Дружелюбный и заботливый">Дружелюбный и заботливый</option>
+                    <option value="Провокационный и дерзкий">Провокационный и дерзкий</option>
+                    <option value="С юмором и иронией">С юмором и иронией</option>
+                </select>
+            </div>
+
+            <!-- E. Conditions -->
+            <div class="card">
+                <div class="card-title">⚙️ Обязательные условия</div>
+                <div class="option-group" id="conditions-group">
+                    <label class="custom-control">
+                        <input type="checkbox" name="conditions" value="Щедро используй релевантные эмодзи.">
+                        <span class="control-label">Использовать эмодзи</span>
+                    </label>
+                    <label class="custom-control">
+                        <input type="checkbox" name="conditions" value="КАТЕГОРИЧЕСКИ запрещено использовать типичные ИИ-слова: 'безусловно', 'погрузитесь', 'в современном мире', 'гобелен'.">
+                        <span class="control-label">Без ИИ-штампов</span>
+                    </label>
+                    <label class="custom-control">
+                        <input type="checkbox" name="conditions" value="Отформатируй результат с помощью заголовков, списков и выделений Markdown.">
+                        <span class="control-label">Формат Markdown</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- F. Context -->
+            <div class="card">
+                <div class="card-title">✍️ Дополнительный контекст</div>
+                <textarea id="context" placeholder="Опиши свой продукт или тему в 2-3 предложениях... (Например: Продаем курс по нейросетям за 5000 рублей)"></textarea>
+            </div>
+
+        </div>
+
+        <!-- Right Column: Output -->
+        <div class="sticky-col">
+            <div class="card output-container">
+                <div class="card-title">✨ Готовый промпт</div>
+                <textarea id="output" class="output-textarea" readonly placeholder="Здесь появится твой идеальный промпт..."></textarea>
+                <button id="copy-btn" class="btn">
+                    <span class="btn-icon">📋</span> <span id="btn-text">Копировать в буфер</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Elements
+    const roleSelect = document.getElementById('role');
+    const taskRadios = document.getElementsByName('task');
+    const audienceCheckboxes = document.getElementsByName('audience');
+    const toneSelect = document.getElementById('tone');
+    const conditionsCheckboxes = document.getElementsByName('conditions');
+    const contextInput = document.getElementById('context');
+    const outputTextarea = document.getElementById('output');
+    const copyBtn = document.getElementById('copy-btn');
+    const btnText = document.getElementById('btn-text');
+
+    // State Key for LocalStorage
+    const STORAGE_KEY = 'prompt_master_state';
+
+    // Event Listeners
+    const inputs = [roleSelect, toneSelect, contextInput, ...taskRadios, ...audienceCheckboxes, ...conditionsCheckboxes];
+    
+    inputs.forEach(input => {
+        input.addEventListener('input', handleChange);
+        input.addEventListener('change', handleChange);
+    });
+
+    // Handle Change
+    function handleChange() {
+        updateActiveStates();
+        generatePrompt();
+        saveState();
+    }
+
+    // Update Visual Active States for Custom Controls
+    function updateActiveStates() {
+        document.querySelectorAll('.custom-control').forEach(control => {
+            const input = control.querySelector('input');
+            if (input.checked) {
+                control.classList.add('active');
+            } else {
+                control.classList.remove('active');
+            }
+        });
+    }
+
+    // Generate Prompt Logic
+    function generatePrompt() {
+        const role = roleSelect.value;
+        
+        let task = '';
+        for (const radio of taskRadios) {
+            if (radio.checked) {
+                task = radio.value;
+                break;
+            }
+        }
+
+        const audience = [];
+        for (const box of audienceCheckboxes) {
+            if (box.checked) audience.push(box.value);
+        }
+
+        const tone = toneSelect.value;
+
+        const conditions = [];
+        for (const box of conditionsCheckboxes) {
+            if (box.checked) conditions.push(box.value);
+        }
+
+        const context = contextInput.value.trim();
+
+        // Construct the prompt
+        let promptParts = [];
+
+        if (role) promptParts.push(role);
+        if (task) promptParts.push(task);
+        
+        if (context) {
+            promptParts.push(`Контекст:\n${context}`);
+        }
+
+        if (tone) {
+            promptParts.push(`Тон: ${tone}`);
+        }
+
+        if (audience.length > 0) {
+            promptParts.push(`Целевая аудитория:\n- ${audience.join('\n- ')}`);
+        }
+
+        if (conditions.length > 0) {
+            promptParts.push(`Ограничения и формат:\n- ${conditions.join('\n- ')}`);
+        }
+
+        // Join with double newlines for clear separation
+        outputTextarea.value = promptParts.join('\n\n');
+    }
+
+    // Save State to LocalStorage
+    function saveState() {
+        const state = {
+            role: roleSelect.value,
+            task: Array.from(taskRadios).find(r => r.checked)?.value, // Store value to match
+            audience: Array.from(audienceCheckboxes).filter(c => c.checked).map(c => c.value),
+            tone: toneSelect.value,
+            conditions: Array.from(conditionsCheckboxes).filter(c => c.checked).map(c => c.value),
+            context: contextInput.value
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // Load State from LocalStorage
+    function loadState() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return;
+
+        try {
+            const state = JSON.parse(saved);
+
+            if (state.role) roleSelect.value = state.role;
+            
+            if (state.task) {
+                for (const radio of taskRadios) {
+                    if (radio.value === state.task) radio.checked = true;
+                }
+            }
+
+            if (state.audience) {
+                for (const box of audienceCheckboxes) {
+                    if (state.audience.includes(box.value)) box.checked = true;
+                }
+            }
+
+            if (state.tone) toneSelect.value = state.tone;
+
+            if (state.conditions) {
+                for (const box of conditionsCheckboxes) {
+                    if (state.conditions.includes(box.value)) box.checked = true;
+                }
+            }
+
+            if (state.context) contextInput.value = state.context;
+
+            // Trigger updates
+            updateActiveStates();
+            generatePrompt();
+
+        } catch (e) {
+            console.error('Error loading state', e);
+        }
+    }
+
+    // Copy Functionality
+    copyBtn.addEventListener('click', async () => {
+        if (!outputTextarea.value) return;
+
+        try {
+            await navigator.clipboard.writeText(outputTextarea.value);
+            
+            const originalText = btnText.textContent;
+            btnText.textContent = "Скопировано! ✅";
+            copyBtn.style.backgroundColor = "#10b981"; // Success green
+
+            setTimeout(() => {
+                btnText.textContent = originalText;
+                copyBtn.style.backgroundColor = ""; // Revert to CSS default
+            }, 2000);
+        } catch (err) {
+            console.error('Failed to copy: ', err);
+            alert('Не удалось скопировать текст.');
+        }
+    });
+
+    // Initialize
+    loadState();
+</script>
+
+</body>
+</html>
